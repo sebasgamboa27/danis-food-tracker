@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* Primary: Sage Green */
+  --color-primary-50: #f0f7f1;
+  --color-primary-100: #d9eedd;
+  --color-primary-200: #b3ddb8;
+  --color-primary-300: #82c48e;
+  --color-primary-400: #5aa868;
+  --color-primary-500: #4d8c57;
+  --color-primary-600: #3d7046;
+  --color-primary-700: #325a39;
+  --color-primary-800: #2a4830;
+  --color-primary-900: #233b28;
+
+  /* Secondary: Warm Terracotta */
+  --color-secondary-50: #fdf2ed;
+  --color-secondary-100: #fae0d3;
+  --color-secondary-200: #f4bda6;
+  --color-secondary-300: #ec9474;
+  --color-secondary-400: #d4896a;
+  --color-secondary-500: #c47550;
+  --color-secondary-600: #a85d3d;
+  --color-secondary-700: #8a4a32;
+  --color-secondary-800: #713d2b;
+  --color-secondary-900: #5e3325;
+
+  /* Accent: Golden Wheat */
+  --color-accent-50: #fdf8e8;
+  --color-accent-100: #fbefc2;
+  --color-accent-200: #f7e088;
+  --color-accent-300: #f2cc4e;
+  --color-accent-400: #e8b838;
+  --color-accent-500: #d4a017;
+  --color-accent-600: #b07d11;
+  --color-accent-700: #8c5d12;
+  --color-accent-800: #744a16;
+  --color-accent-900: #633e18;
+
+  /* Highlight: Soft Pink */
+  --color-highlight-50: #fdf2f4;
+  --color-highlight-100: #fce4e8;
+  --color-highlight-200: #f9cdd4;
+  --color-highlight-300: #f4a9b4;
+  --color-highlight-400: #e8909c;
+  --color-highlight-500: #d66b7a;
+  --color-highlight-600: #c04e5f;
+  --color-highlight-700: #a13d4d;
+  --color-highlight-800: #873645;
+  --color-highlight-900: #743140;
+
+  /* Warm neutrals */
+  --color-warm-50: #faf8f5;
+  --color-warm-100: #f5f0ea;
+  --color-warm-200: #e8e0d5;
+  --color-warm-300: #d5c9b8;
+  --color-warm-400: #b8a890;
+  --color-warm-500: #9e8d74;
+  --color-warm-600: #897862;
+  --color-warm-700: #726352;
+  --color-warm-800: #5f5346;
+  --color-warm-900: #3b3129;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-warm-50);
+  color: var(--color-warm-900);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+}
+
+/* Smooth transitions on interactive elements */
+button, a, [role="button"] {
+  transition: all 0.2s ease;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-warm-300);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-warm-400);
+}
+
+/* Card hover animation */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* Slide in from bottom */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease forwards;
+}
