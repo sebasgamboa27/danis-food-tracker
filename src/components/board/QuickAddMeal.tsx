@@ -31,13 +31,10 @@ import {
   updateMealEntry,
   deleteMealEntry,
 } from '@/hooks/useMealEntries';
+import { useCategories } from '@/hooks/useCategories';
 import {
   MEAL_LABELS,
   MEAL_EMOJIS,
-  FOOD_CATEGORIES,
-  CATEGORY_LABELS,
-  CATEGORY_COLORS,
-  CATEGORY_EMOJIS,
 } from '@/lib/constants';
 import { cn, formatCalories, totalCalories } from '@/lib/utils';
 import { formatDateFull, toDate } from '@/lib/dates';
@@ -76,6 +73,8 @@ export function QuickAddMeal({
   date,
   existingEntry,
 }: QuickAddMealProps) {
+  const { allCategories, getColor } = useCategories();
+
   // ------ State ------
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<FoodCategory | 'all'>('all');
@@ -260,7 +259,7 @@ export function QuickAddMeal({
       // Reset inline form
       setShowCreateForm(false);
       setNewFoodName('');
-      setNewFoodCategory('protein');
+      setNewFoodCategory(allCategories[0]?.key ?? 'protein');
       setNewFoodCalories('');
       setNewFoodServingSize('');
       setNewFoodEmoji('');
@@ -327,20 +326,20 @@ export function QuickAddMeal({
             >
               All
             </button>
-            {FOOD_CATEGORIES.map((cat) => (
+            {allCategories.map((cat) => (
               <button
-                key={cat}
+                key={cat.key}
                 onClick={() =>
-                  setCategoryFilter(categoryFilter === cat ? 'all' : cat)
+                  setCategoryFilter(categoryFilter === cat.key ? 'all' : cat.key)
                 }
                 className={cn(
                   'flex-shrink-0 rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer',
-                  categoryFilter === cat
+                  categoryFilter === cat.key
                     ? 'bg-primary-500 text-white'
                     : 'bg-warm-100 text-warm-600 hover:bg-warm-200'
                 )}
               >
-                {CATEGORY_EMOJIS[cat]} {CATEGORY_LABELS[cat]}
+                {cat.emoji} {cat.label}
               </button>
             ))}
           </div>
@@ -408,7 +407,7 @@ export function QuickAddMeal({
                             <span
                               className="h-3 w-3 rounded-full"
                               style={{
-                                backgroundColor: CATEGORY_COLORS[food.category],
+                                backgroundColor: getColor(food.category),
                               }}
                             />
                           )}
@@ -524,23 +523,23 @@ export function QuickAddMeal({
 
                 {/* Category selector */}
                 <div className="flex flex-wrap gap-1.5">
-                  {FOOD_CATEGORIES.map((cat) => (
+                  {allCategories.map((cat) => (
                     <button
-                      key={cat}
-                      onClick={() => setNewFoodCategory(cat)}
+                      key={cat.key}
+                      onClick={() => setNewFoodCategory(cat.key)}
                       className={cn(
                         'rounded-full px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer',
-                        newFoodCategory === cat
+                        newFoodCategory === cat.key
                           ? 'text-white'
                           : 'bg-warm-100 text-warm-600 hover:bg-warm-200'
                       )}
                       style={
-                        newFoodCategory === cat
-                          ? { backgroundColor: CATEGORY_COLORS[cat] }
+                        newFoodCategory === cat.key
+                          ? { backgroundColor: cat.color }
                           : undefined
                       }
                     >
-                      {CATEGORY_EMOJIS[cat]} {CATEGORY_LABELS[cat]}
+                      {cat.emoji} {cat.label}
                     </button>
                   ))}
                 </div>

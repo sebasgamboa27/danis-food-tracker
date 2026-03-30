@@ -4,7 +4,7 @@ import { Card } from '@/components/ui/card';
 import { CategoryBadge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { cn, formatCalories } from '@/lib/utils';
-import { CATEGORY_EMOJIS } from '@/lib/constants';
+import { getCategoryEmoji } from '@/lib/constants';
 import { toggleFavorite } from '@/hooks/useFoodItems';
 import { FoodForm } from '@/components/foods/FoodForm';
 import type { FoodItem } from '@/types';
@@ -16,7 +16,7 @@ interface FoodCardProps {
 export function FoodCard({ food }: FoodCardProps) {
   const [formOpen, setFormOpen] = useState(false);
 
-  const displayEmoji = food.emoji || CATEGORY_EMOJIS[food.category];
+  const displayEmoji = food.emoji || getCategoryEmoji(food.category);
 
   async function handleToggleFavorite(e: React.MouseEvent) {
     e.stopPropagation();

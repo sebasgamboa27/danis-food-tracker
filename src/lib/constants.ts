@@ -1,4 +1,5 @@
-import type { FoodCategory, MealType } from '@/types';
+import type { MealType } from '@/types';
+import { useSettingsStore } from '@/stores/settingsStore';
 
 export const MEAL_TYPES: MealType[] = ['breakfast', 'lunch', 'snack', 'dinner'];
 
@@ -16,9 +17,12 @@ export const MEAL_EMOJIS: Record<MealType, string> = {
   dinner: '🌙',
 };
 
-export const FOOD_CATEGORIES: FoodCategory[] = ['protein', 'carb', 'fat', 'vegetable', 'fruit', 'dairy'];
+// Default built-in categories
+export const DEFAULT_CATEGORY_KEYS = ['protein', 'carb', 'fat', 'vegetable', 'fruit', 'dairy'] as const;
 
-export const CATEGORY_LABELS: Record<FoodCategory, string> = {
+export const FOOD_CATEGORIES: string[] = [...DEFAULT_CATEGORY_KEYS];
+
+export const CATEGORY_LABELS: Record<string, string> = {
   protein: 'Protein',
   carb: 'Carbs',
   fat: 'Fats',
@@ -27,7 +31,7 @@ export const CATEGORY_LABELS: Record<FoodCategory, string> = {
   dairy: 'Dairy',
 };
 
-export const CATEGORY_COLORS: Record<FoodCategory, string> = {
+export const CATEGORY_COLORS: Record<string, string> = {
   protein: '#d94f4f',
   carb: '#d4a017',
   fat: '#d48c3e',
@@ -36,7 +40,7 @@ export const CATEGORY_COLORS: Record<FoodCategory, string> = {
   dairy: '#6b9fc4',
 };
 
-export const CATEGORY_BG_COLORS: Record<FoodCategory, string> = {
+export const CATEGORY_BG_COLORS: Record<string, string> = {
   protein: 'bg-red-100 text-red-700',
   carb: 'bg-amber-100 text-amber-700',
   fat: 'bg-orange-100 text-orange-700',
@@ -45,7 +49,7 @@ export const CATEGORY_BG_COLORS: Record<FoodCategory, string> = {
   dairy: 'bg-blue-100 text-blue-700',
 };
 
-export const CATEGORY_EMOJIS: Record<FoodCategory, string> = {
+export const CATEGORY_EMOJIS: Record<string, string> = {
   protein: '🥩',
   carb: '🍞',
   fat: '🥑',
@@ -56,3 +60,45 @@ export const CATEGORY_EMOJIS: Record<FoodCategory, string> = {
 
 export const DAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 export const DAY_LABELS_FULL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+// Preset colors for new custom categories
+export const PRESET_CATEGORY_COLORS = [
+  '#8b5cf6', // purple
+  '#06b6d4', // cyan
+  '#84cc16', // lime
+  '#f43f5e', // rose
+  '#14b8a6', // teal
+  '#f97316', // orange
+  '#6366f1', // indigo
+  '#ec4899', // pink
+  '#10b981', // emerald
+  '#eab308', // yellow
+];
+
+// Helper functions that merge defaults + custom categories
+
+export function getAllCategoryKeys(): string[] {
+  const custom = useSettingsStore.getState().customCategories;
+  return [...FOOD_CATEGORIES, ...custom.map((c) => c.key)];
+}
+
+export function getCategoryLabel(key: string): string {
+  if (CATEGORY_LABELS[key]) return CATEGORY_LABELS[key];
+  const custom = useSettingsStore.getState().customCategories;
+  const found = custom.find((c) => c.key === key);
+  return found?.label ?? key.charAt(0).toUpperCase() + key.slice(1);
+}
+
+export function getCategoryColor(key: string): string {
+  if (CATEGORY_COLORS[key]) return CATEGORY_COLORS[key];
+  const custom = useSettingsStore.getState().customCategories;
+  const found = custom.find((c) => c.key === key);
+  return found?.color ?? '#9ca3af';
+}
+
+export function getCategoryEmoji(key: string): string {
+  if (CATEGORY_EMOJIS[key]) return CATEGORY_EMOJIS[key];
+  const custom = useSettingsStore.getState().customCategories;
+  const found = custom.find((c) => c.key === key);
+  return found?.emoji ?? '🍽️';
+}

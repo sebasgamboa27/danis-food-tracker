@@ -3,11 +3,7 @@ import { Plus, Search, UtensilsCrossed, Package } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
-import {
-  FOOD_CATEGORIES,
-  CATEGORY_LABELS,
-  CATEGORY_EMOJIS,
-} from '@/lib/constants';
+import { useCategories } from '@/hooks/useCategories';
 import { useFoodItems } from '@/hooks/useFoodItems';
 import { FoodCard } from '@/components/foods/FoodCard';
 import { FoodForm } from '@/components/foods/FoodForm';
@@ -20,6 +16,8 @@ export function FoodList() {
   const [activeCategory, setActiveCategory] = useState<FilterCategory>('all');
   const [formOpen, setFormOpen] = useState(false);
 
+  const { allCategories } = useCategories();
+
   const foods = useFoodItems(activeCategory, searchQuery);
 
   const allFoods = useFoodItems('all', '');
@@ -27,10 +25,10 @@ export function FoodList() {
 
   const categories: { value: FilterCategory; label: string; emoji?: string }[] = [
     { value: 'all', label: 'All' },
-    ...FOOD_CATEGORIES.map((cat) => ({
-      value: cat as FilterCategory,
-      label: CATEGORY_LABELS[cat],
-      emoji: CATEGORY_EMOJIS[cat],
+    ...allCategories.map((cat) => ({
+      value: cat.key as FilterCategory,
+      label: cat.label,
+      emoji: cat.emoji,
     })),
   ];
 

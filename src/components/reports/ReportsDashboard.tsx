@@ -35,7 +35,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { CategoryBadge } from '@/components/ui/badge';
 import { cn, formatCalories } from '@/lib/utils';
-import { CATEGORY_COLORS, MEAL_LABELS } from '@/lib/constants';
+import { getCategoryColor, MEAL_LABELS } from '@/lib/constants';
 import { useReportData } from '@/hooks/useReportData';
 import type { MealType } from '@/types';
 
@@ -303,7 +303,7 @@ export function ReportsDashboard() {
                         {categoryBreakdown.map((entry) => (
                           <Cell
                             key={entry.category}
-                            fill={CATEGORY_COLORS[entry.category]}
+                            fill={getCategoryColor(entry.category)}
                           />
                         ))}
                       </Pie>
@@ -329,7 +329,7 @@ export function ReportsDashboard() {
                     >
                       <span
                         className="h-2.5 w-2.5 rounded-full shrink-0"
-                        style={{ backgroundColor: CATEGORY_COLORS[entry.category] }}
+                        style={{ backgroundColor: getCategoryColor(entry.category) }}
                       />
                       <span>{entry.label}</span>
                       <span className="text-warm-400">{entry.percentage}%</span>

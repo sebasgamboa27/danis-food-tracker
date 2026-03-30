@@ -10,12 +10,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
-import {
-  FOOD_CATEGORIES,
-  CATEGORY_LABELS,
-  CATEGORY_EMOJIS,
-  CATEGORY_BG_COLORS,
-} from '@/lib/constants';
+import { useCategories } from '@/hooks/useCategories';
 import { addFoodItem, updateFoodItem, deleteFoodItem } from '@/hooks/useFoodItems';
 import type { FoodItem, FoodCategory } from '@/types';
 
@@ -26,6 +21,7 @@ interface FoodFormProps {
 }
 
 export function FoodForm({ open, onOpenChange, editItem }: FoodFormProps) {
+  const { allCategories } = useCategories();
   const [name, setName] = useState('');
   const [emoji, setEmoji] = useState('');
   const [category, setCategory] = useState<FoodCategory>('protein');
@@ -47,14 +43,14 @@ export function FoodForm({ open, onOpenChange, editItem }: FoodFormProps) {
       } else {
         setName('');
         setEmoji('');
-        setCategory('protein');
+        setCategory(allCategories[0]?.key ?? 'protein');
         setCalories('');
         setServingSize('');
       }
       setErrors({});
       setIsSubmitting(false);
     }
-  }, [open, editItem]);
+  }, [open, editItem, allCategories]);
 
   function validate(): boolean {
     const newErrors: { name?: string; calories?: string } = {};
@@ -161,24 +157,26 @@ export function FoodForm({ open, onOpenChange, editItem }: FoodFormProps) {
           <div className="space-y-1.5">
             <label className="text-sm font-medium text-warm-700">Category</label>
             <div className="grid grid-cols-3 gap-2">
-              {FOOD_CATEGORIES.map((cat) => (
+              {allCategories.map((cat) => (
                 <button
-                  key={cat}
+                  key={cat.key}
                   type="button"
-                  onClick={() => setCategory(cat)}
+                  onClick={() => setCategory(cat.key)}
                   className={cn(
                     'flex items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition-all cursor-pointer',
                     'border-2',
-                    category === cat
-                      ? cn(
-                          CATEGORY_BG_COLORS[cat],
-                          'border-current shadow-sm scale-[1.02]'
-                        )
+                    category === cat.key
+                      ? 'border-current shadow-sm scale-[1.02]'
                       : 'border-transparent bg-warm-50 text-warm-600 hover:bg-warm-100'
                   )}
+                  style={
+                    category === cat.key
+                      ? { backgroundColor: `${cat.color}20`, color: cat.color }
+                      : undefined
+                  }
                 >
-                  <span className="text-base">{CATEGORY_EMOJIS[cat]}</span>
-                  <span className="truncate">{CATEGORY_LABELS[cat]}</span>
+                  <span className="text-base">{cat.emoji}</span>
+                  <span className="truncate">{cat.label}</span>
                 </button>
               ))}
             </div>

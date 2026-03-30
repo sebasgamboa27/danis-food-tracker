@@ -1,5 +1,5 @@
 import type { MealEntry, FoodCategory } from '@/types';
-import { CATEGORY_LABELS } from './constants';
+import { getCategoryLabel } from './constants';
 
 export function getMealCalories(meal: MealEntry): number {
   return meal.items.reduce((sum, item) => sum + item.caloriesPerServing * item.servings, 0);
@@ -35,7 +35,7 @@ export function getCategoryBreakdown(meals: MealEntry[]): CategoryBreakdown[] {
   return Object.entries(totals)
     .map(([category, data]) => ({
       category: category as FoodCategory,
-      label: CATEGORY_LABELS[category as FoodCategory],
+      label: getCategoryLabel(category),
       totalCalories: Math.round(data.calories),
       percentage: totalCalories > 0 ? Math.round((data.calories / totalCalories) * 100) : 0,
       count: data.count,

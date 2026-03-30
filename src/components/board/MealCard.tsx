@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Card } from '@/components/ui/card';
 import { QuickAddMeal } from '@/components/board/QuickAddMeal';
-import { MEAL_LABELS, MEAL_EMOJIS, CATEGORY_COLORS } from '@/lib/constants';
+import { MEAL_LABELS, MEAL_EMOJIS, getCategoryColor } from '@/lib/constants';
 import { cn, formatCalories, totalCalories } from '@/lib/utils';
 import type { MealType, MealEntry } from '@/types';
 
@@ -47,7 +47,7 @@ export function MealCard({ mealType, entry, date }: MealCardProps) {
               >
                 <span
                   className="h-2 w-2 flex-shrink-0 rounded-full"
-                  style={{ backgroundColor: CATEGORY_COLORS[item.category] }}
+                  style={{ backgroundColor: getCategoryColor(item.category) }}
                 />
                 <span className="truncate">
                   {item.name}

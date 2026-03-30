@@ -1,22 +1,26 @@
 import { db } from './database';
-import type { FoodItem, MealEntry } from '@/types';
+import type { FoodItem, MealEntry, CustomCategory } from '@/types';
+import { useSettingsStore } from '@/stores/settingsStore';
 
 interface BackupData {
-  version: 1;
+  version: 1 | 2;
   exportedAt: string;
   foodItems: FoodItem[];
   mealEntries: MealEntry[];
+  customCategories?: CustomCategory[];
 }
 
 export async function exportData(): Promise<BackupData> {
   const foodItems = await db.foodItems.filter((f) => !f.isMock).toArray();
   const mealEntries = await db.mealEntries.filter((m) => !m.isMock).toArray();
+  const customCategories = useSettingsStore.getState().customCategories;
 
   return {
-    version: 1,
+    version: 2,
     exportedAt: new Date().toISOString(),
     foodItems,
     mealEntries,
+    customCategories,
   };
 }
 
@@ -36,7 +40,7 @@ export async function downloadBackup(): Promise<void> {
   URL.revokeObjectURL(url);
 }
 
-export async function importData(file: File): Promise<{ foods: number; meals: number }> {
+export async function importData(file: File): Promise<{ foods: number; meals: number; categories: number }> {
   const text = await file.text();
   const data = JSON.parse(text) as BackupData;
 
@@ -57,15 +61,28 @@ export async function importData(file: File): Promise<{ foods: number; meals: nu
     await db.mealEntries.bulkAdd(data.mealEntries);
   });
 
+  // Restore custom categories if present
+  const categories = data.customCategories ?? [];
+  if (categories.length > 0) {
+    const store = useSettingsStore.getState();
+    for (const cat of categories) {
+      // Only add if not already present
+      if (!store.customCategories.some((c) => c.key === cat.key)) {
+        store.addCustomCategory(cat);
+      }
+    }
+  }
+
   return {
     foods: data.foodItems.length,
     meals: data.mealEntries.length,
+    categories: categories.length,
   };
 }
 
 export async function parseBackupFile(
   file: File
-): Promise<{ foods: number; meals: number; exportedAt: string }> {
+): Promise<{ foods: number; meals: number; categories: number; exportedAt: string }> {
   const text = await file.text();
   const data = JSON.parse(text) as BackupData;
 
@@ -76,6 +93,7 @@ export async function parseBackupFile(
   return {
     foods: data.foodItems.length,
     meals: data.mealEntries.length,
+    categories: data.customCategories?.length ?? 0,
     exportedAt: data.exportedAt,
   };
 }

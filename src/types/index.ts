@@ -1,5 +1,12 @@
-export type FoodCategory = 'protein' | 'carb' | 'fat' | 'vegetable' | 'fruit' | 'dairy';
+export type FoodCategory = string;
 export type MealType = 'breakfast' | 'lunch' | 'snack' | 'dinner';
+
+export interface CustomCategory {
+  key: string;
+  label: string;
+  color: string;
+  emoji: string;
+}
 
 export interface FoodItem {
   id: string;

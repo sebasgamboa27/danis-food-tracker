@@ -11,11 +11,12 @@ export function ExportImport() {
   const [importPreview, setImportPreview] = useState<{
     foods: number;
     meals: number;
+    categories: number;
     exportedAt: string;
     file: File;
   } | null>(null);
   const [importStatus, setImportStatus] = useState<'idle' | 'success' | 'error'>('idle');
-  const [importResult, setImportResult] = useState<{ foods: number; meals: number } | null>(null);
+  const [importResult, setImportResult] = useState<{ foods: number; meals: number; categories: number } | null>(null);
   const [errorMsg, setErrorMsg] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -116,7 +117,7 @@ export function ExportImport() {
           {importPreview && (
             <div className="mt-4 rounded-xl bg-warm-50 p-3 animate-fade-in">
               <p className="text-sm font-medium text-warm-800">
-                Found {importPreview.foods} foods and {importPreview.meals} meals
+                Found {importPreview.foods} foods, {importPreview.meals} meals{importPreview.categories > 0 ? `, and ${importPreview.categories} custom categories` : ''}
               </p>
               <p className="text-xs text-warm-500 mt-0.5">
                 Saved on {format(new Date(importPreview.exportedAt), 'MMM d, yyyy')}
@@ -140,7 +141,7 @@ export function ExportImport() {
           {importStatus === 'success' && importResult && (
             <div className="mt-4 flex items-center gap-2 rounded-xl bg-primary-50 p-3 text-sm text-primary-700 animate-fade-in">
               <Check className="h-4 w-4" />
-              Restored {importResult.foods} foods and {importResult.meals} meals!
+              Restored {importResult.foods} foods and {importResult.meals} meals{importResult.categories > 0 ? ` (+ ${importResult.categories} custom categories)` : ''}!
             </div>
           )}
 

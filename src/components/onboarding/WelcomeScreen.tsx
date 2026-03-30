@@ -23,7 +23,7 @@ export function WelcomeScreen() {
   }
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-[70dvh] px-4 text-center animate-fade-in">
+    <div className="flex flex-col items-center justify-center min-h-dvh px-4 text-center animate-fade-in">
       <div className="text-6xl mb-6">🥗</div>
 
       <h1 className="text-2xl font-bold text-warm-900 mb-2">

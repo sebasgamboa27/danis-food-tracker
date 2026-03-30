@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { cn } from '@/lib/utils';
 import type { FoodCategory } from '@/types';
-import { CATEGORY_BG_COLORS, CATEGORY_LABELS } from '@/lib/constants';
+import { CATEGORY_BG_COLORS, getCategoryLabel, getCategoryColor } from '@/lib/constants';
 
 interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   variant?: 'default' | 'outline';
@@ -27,15 +27,36 @@ interface CategoryBadgeProps {
 }
 
 function CategoryBadge({ category, className }: CategoryBadgeProps) {
+  const hasTailwindClass = !!CATEGORY_BG_COLORS[category];
+
+  if (hasTailwindClass) {
+    return (
+      <span
+        className={cn(
+          'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium',
+          CATEGORY_BG_COLORS[category],
+          className
+        )}
+      >
+        {getCategoryLabel(category)}
+      </span>
+    );
+  }
+
+  // Custom category — use inline styles derived from hex color
+  const color = getCategoryColor(category);
   return (
     <span
       className={cn(
         'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium',
-        CATEGORY_BG_COLORS[category],
         className
       )}
+      style={{
+        backgroundColor: `${color}20`,
+        color: color,
+      }}
     >
-      {CATEGORY_LABELS[category]}
+      {getCategoryLabel(category)}
     </span>
   );
 }
