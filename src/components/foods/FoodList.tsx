@@ -119,10 +119,10 @@ export function FoodList() {
 
       {/* Floating add button (when there are foods) */}
       {hasAnyFoods && (
-        <div className="fixed bottom-20 right-4 z-40 sm:bottom-6 sm:right-6">
+        <div className="sticky bottom-4 z-40 flex justify-end pointer-events-none">
           <Button
             size="lg"
-            className="rounded-full shadow-lg shadow-primary-500/25 h-14 w-14 p-0"
+            className="rounded-full shadow-lg shadow-primary-500/25 h-14 w-14 p-0 pointer-events-auto"
             onClick={() => setFormOpen(true)}
           >
             <Plus className="h-6 w-6" />
