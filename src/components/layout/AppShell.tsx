@@ -20,7 +20,7 @@ export function AppShell({ children }: AppShellProps) {
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   return (
-    <div className="flex flex-col md:flex-row w-full min-h-dvh">
+    <div className="flex flex-col md:flex-row w-full h-dvh">
       {/* Desktop Sidebar */}
       <aside className="hidden md:flex flex-col w-64 bg-white border-r border-warm-200 p-4 shrink-0">
         <div className="flex items-center gap-2 mb-8 px-2">

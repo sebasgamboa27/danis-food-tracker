@@ -32,7 +32,7 @@ export default function App() {
 
   if (!hasCompletedOnboarding) {
     return (
-      <div className="min-h-dvh bg-warm-50">
+      <div className="h-dvh bg-warm-50 flex items-center justify-center">
         <WelcomeScreen />
       </div>
     );
