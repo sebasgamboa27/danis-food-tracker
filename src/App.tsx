@@ -32,7 +32,7 @@ export default function App() {
 
   if (!hasCompletedOnboarding) {
     return (
-      <div className="h-screen bg-warm-50 grid place-items-center w-full">
+      <div className="h-screen bg-warm-50 flex items-center justify-center">
         <WelcomeScreen />
       </div>
     );
